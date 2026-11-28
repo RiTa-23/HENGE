@@ -291,10 +291,22 @@ export function CreateThemeForm({
         </p>
       )}
 
+      {/*
+        **作成ボタンの手前に置く。** 規約は読まれないが、押す直前の一行は読まれる。
+        利用者向けの削除導線は無く、退会しても残る（themes.created_by は ON DELETE SET NULL）
+      */}
+      <p className="mt-8 text-sm leading-relaxed text-kinari/50">
+        作ったお題はすべての人に公開され、あとから消せません。アカウントを削除しても残ります（
+        <a href="/terms" className="text-kin hover:text-kinari">
+          利用規約
+        </a>
+        ）。
+      </p>
+
       <button
         type="submit"
         disabled={name.trim() === ""}
-        className="mt-8 rounded-md border border-shu bg-shu/15 px-10 py-3 tracking-[0.2em] text-kinari transition-colors hover:bg-shu/25 disabled:border-kinari/15 disabled:bg-transparent disabled:text-kinari/30"
+        className="mt-4 rounded-md border border-shu bg-shu/15 px-10 py-3 tracking-[0.2em] text-kinari transition-colors hover:bg-shu/25 disabled:border-kinari/15 disabled:bg-transparent disabled:text-kinari/30"
       >
         {copy.submit}
       </button>
